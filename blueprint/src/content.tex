@@ -1,0 +1,35 @@
+% In this file you should put the actual content of the blueprint.
+% It will be used both by the web and the print version.
+% It should *not* include the \begin{document}
+%
+% If you want to split the blueprint content into several files then
+% the current file can be a simple sequence of \input. Otherwise It
+% can start with a \section or \chapter for instance.
+
+
+% 這裡開始寫論文內容
+\chapter{Codification and Linear Space}
+
+\begin{definition}[Linear Operations]
+\label{def:linear_ops}
+\lean{CollatzOp}
+\leanok
+Let $q \in \mathbb{Z}$ be an odd integer. We define:
+\begin{itemize}
+    \item $\theta(x) = x/2$
+    \item $\psi^q(x) = (3x+q)/2$
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[Partition Theorem]
+\label{thm:partition}
+\uses{def:linear_ops}
+\lean{total_partition}
+For any fixed length $k$, $\mathbb{Z} = \bigsqcup_{len(S)=k} \mathbb{E}(S)$.
+\end{theorem}
+
+\begin{proof}
+\leanok
+% 這裡之後可以補上詳細證明
+This partition follows from the binary choice at each step of the Collatz process.
+\end{proof}
